@@ -1,0 +1,35 @@
+---
+import { SITE } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/home/Hero.astro';
+import Process from '@/components/home/Process.astro';
+import Services from '@/components/home/Services.astro';
+import Pricing from '@/components/home/Pricing.astro';
+import Contact from '@/components/home/Contact.astro';
+---
+
+<BaseLayout
+  title={SITE.title}
+  description={SITE.description}
+  type="website"
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: SITE.name,
+    url: new URL(Astro.url.pathname, SITE.url).toString(),
+    description: SITE.description,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Florida',
+      addressCountry: 'US'
+    },
+    priceRange: '$$',
+    telephone: '+1-904-305-2393'
+  }}
+>
+  <Hero />
+  <Process />
+  <Services />
+  <Pricing />
+  <Contact />
+</BaseLayout>
